@@ -3,6 +3,5 @@ import Volunteer from "./components/Volunteer.vue";
 </script>
 
 <template>
-
-  <Volunteer/>
+  <router-view />
 </template>
