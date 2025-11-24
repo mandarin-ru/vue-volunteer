@@ -45,9 +45,7 @@ const volunteers = ref([
   }
 ])
 
-
 const showMinorsOnly = ref(false)
-
 
 const filteredVolunteers = computed(() => {
   const allVolunteers = volunteers.value
@@ -58,6 +56,10 @@ const filteredVolunteers = computed(() => {
   }
   return allVolunteers
 })
+
+function openVolunteer (volunteer){
+  console.log(volunteer)
+}
 </script>
 
 <template>
@@ -81,7 +83,7 @@ const filteredVolunteers = computed(() => {
       </thead>
       <tbody>
       <tr v-for="volunteer in filteredVolunteers" :key="volunteer.id">
-        <td>{{ volunteer.name }}</td>
+        <td><a href="#" @click.prevent="openVolunteer(volunteer.id)">{{ volunteer.name }}</a></td>
         <td>{{ volunteer.age }}</td>
         <td>{{ volunteer.directions }}</td>
         <td>{{ volunteer.leader }}</td>
