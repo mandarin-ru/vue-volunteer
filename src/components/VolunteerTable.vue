@@ -1,6 +1,7 @@
 <script setup>
 import { ref, computed } from 'vue'
-
+import { useRouter } from 'vue-router'
+const router = useRouter()
 
 const volunteers = ref([
   {
@@ -58,7 +59,7 @@ const filteredVolunteers = computed(() => {
 })
 
 function openVolunteer (volunteer){
-  console.log(volunteer)
+  router.push(`/volunteer/${volunteer}`)
 }
 </script>
 
