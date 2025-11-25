@@ -1,5 +1,6 @@
 <script setup>
 import { ref } from "vue"
+import VolunteerView from "./VolunteerView.vue"
 
 const volunteer = ref({
   id: 1,
@@ -12,25 +13,14 @@ const volunteer = ref({
   avatar: "https://placehold.co/200x200",
   bio: "Активно участвует в волонтёрских проектах с 2022 года. Любит помогать людям и вести образовательные активности."
 })
+
+function updateVolunteer(updated) {
+  console.log("Изменённый волонтёр:", updated)
+  volunteer.value = updated
+}
 </script>
 
 <template>
-  <div class="volunteer-detail">
-    <img :src="volunteer.avatar" alt="" class="avatar">
-
-    <h1>{{ volunteer.name }}</h1>
-    <p><strong>Возраст:</strong> {{ volunteer.age }}</p>
-    <p><strong>Город:</strong> {{ volunteer.city }}</p>
-
-    <p><strong>Телефон:</strong> {{ volunteer.phone }}</p>
-    <p><strong>Email:</strong> {{ volunteer.email }}</p>
-
-    <h3>Навыки:</h3>
-    <ul>
-      <li v-for="skill in volunteer.skills" :key="skill">{{ skill }}</li>
-    </ul>
-
-    <h3>О себе:</h3>
-    <p>{{ volunteer.bio }}</p>
-  </div>
+  <a href="/">Назад</a>
+  <VolunteerView :volunteer="volunteer" @update="updateVolunteer" />
 </template>
